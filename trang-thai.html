@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Các trạng thái giao diện – SnetTrip</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">✈ Snet<span>Trip</span></a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-label="Mở menu"
+        data-nav-toggle
+      >
+        ☰
+      </button>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-menu" data-nav-menu>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+          <li><a href="tour-du-lich.html">Tour du lịch</a></li>
+          <li><a href="khach-san.html">Khách sạn</a></li>
+          <li><a href="tin-tuc.html">Tin tức</a></li>
+          <li><a href="lien-he.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="btn btn-outline-navy btn-sm"
+          type="button"
+          data-modal-open="quickAuthModal"
+          data-title="Đăng nhập SnetTrip"
+          data-subtitle="Chế độ demo tĩnh — xem đơn đã lưu trên trình duyệt."
+        >
+          Đăng nhập
+        </button>
+        <a class="btn btn-primary btn-sm" href="tour-du-lich.html">Đặt tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title" style="font-size:1.8rem;margin-bottom:20px;">Các trạng thái giao diện</h1>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <!-- 1. Gợi ý điểm đến -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:8px;">Gợi ý điểm đến (dropdown)</strong>
+            <div style="display:grid;gap:6px;font-size:0.92rem;color:var(--color-muted);">
+              <div>📍 Đà Nẵng, Việt Nam</div>
+              <div>📍 Đà Lạt, Lâm Đồng</div>
+              <div>📍 Đài Bắc, Đài Loan</div>
+            </div>
+          </div>
+
+          <!-- 2. Bộ lọc đang chọn -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:8px;">Bộ lọc đang chọn</strong>
+            <div class="chip-list" style="margin-bottom:8px;">
+              <span class="filter-chip" style="background:#fff3e6;border-color:#f5c89a;color:var(--color-accent-hover);">Miền Trung ×</span>
+              <span class="filter-chip" style="background:#fff3e6;border-color:#f5c89a;color:var(--color-accent-hover);">2–5 triệu ×</span>
+              <span class="filter-chip" style="background:#fff3e6;border-color:#f5c89a;color:var(--color-accent-hover);">Máy bay ×</span>
+            </div>
+            <div class="card-meta">Tìm thấy 12 tour · Xóa bộ lọc</div>
+          </div>
+
+          <!-- 3. Không tìm thấy tour -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:4px;">🔍 Không tìm thấy tour</strong>
+            <div class="card-meta" style="margin-bottom:12px;">Thử nới khoảng giá hoặc đổi ngày đi.</div>
+            <a class="btn btn-primary btn-sm" href="tour-du-lich.html">Xóa bộ lọc</a>
+          </div>
+
+          <!-- 4. Không tìm thấy khách sạn -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:4px;">🏨 Không tìm thấy khách sạn</strong>
+            <div class="card-meta" style="margin-bottom:12px;">Thử ngày khác hoặc khu vực lân cận.</div>
+            <a class="btn btn-primary btn-sm" href="khach-san.html">Đổi tìm kiếm</a>
+          </div>
+
+          <!-- 5. Popup chi tiết đặt tour -->
+          <div class="status-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Popup chi tiết đặt tour</strong>
+              <span class="card-meta">×</span>
+            </div>
+            <div class="card-meta">Đà Nẵng – Hội An – Bà Nà</div>
+            <div class="card-meta" style="margin-bottom:8px;">05/01/2027 · 2 lớn, 1 trẻ</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--color-accent);margin-bottom:10px;">12.622.500đ</div>
+            <div class="card-actions">
+              <a class="btn btn-outline-navy btn-sm" href="chi-tiet-tour.html#dat-tour">Sửa</a>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-modal-open="tourConfirmModal"
+                data-title="Chi tiết đặt tour"
+                data-subtitle="Đà Nẵng – Hội An – Bà Nà · 05/01/2027 · 2 lớn, 1 trẻ"
+                data-price="12.622.500đ"
+              >
+                Tiếp tục
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. Popup xác nhận đặt phòng -->
+          <div class="status-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Popup xác nhận đặt phòng</strong>
+              <span class="card-meta">×</span>
+            </div>
+            <div class="card-meta">Deluxe hướng biển · 3 đêm</div>
+            <div class="card-meta" style="margin-bottom:8px;">15–18/01/2027</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--color-accent);margin-bottom:10px;">7.350.000đ</div>
+            <div class="card-actions">
+              <a class="btn btn-outline-navy btn-sm" href="khach-san.html#dat-phong">Quay lại</a>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-modal-open="tourConfirmModal"
+                data-title="Xác nhận đặt phòng"
+                data-subtitle="Deluxe hướng biển · 3 đêm · 15–18/01/2027"
+                data-price="7.350.000đ"
+              >
+                Xác nhận
+              </button>
+            </div>
+          </div>
+
+          <!-- 7. Đặt tour thành công -->
+          <div class="status-card status-success" style="text-align:center;">
+            <h2 style="margin:0 0 8px;font-size:1.35rem;">✓ Đặt tour thành công</h2>
+            <div>Mã đặt chỗ: <span class="booking-code">ST-T270105</span></div>
+            <div class="card-meta" style="margin:6px 0 14px;color:var(--color-text);">
+              Đà Nẵng 4N3Đ, khởi hành 05/01/2027, 3 khách
+            </div>
+            <a class="btn btn-primary btn-sm" href="#don-da-luu">Xem đơn đặt chỗ</a>
+          </div>
+
+          <!-- 8. Đặt phòng thành công -->
+          <div class="status-card status-success" style="text-align:center;">
+            <h2 style="margin:0 0 8px;font-size:1.35rem;">✓ Đặt phòng thành công</h2>
+            <div>Mã đặt chỗ: <span class="booking-code">ST-H270115</span></div>
+            <div class="card-meta" style="margin:6px 0 14px;color:var(--color-text);">
+              Sơn Trà Bay Resort, 15–18/01/2027
+            </div>
+            <a class="btn btn-primary btn-sm" href="#don-da-luu">Xem đơn đặt chỗ</a>
+          </div>
+
+          <!-- 9. Biểu mẫu chưa hợp lệ -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:10px;">Biểu mẫu chưa hợp lệ</strong>
+            <div class="field-group" style="margin-bottom:10px;">
+              <label for="demoEmailErr">Email</label>
+              <input id="demoEmailErr" type="email" class="field-control is-invalid" value="minhanh@" />
+              <div class="field-error">Nhập email đầy đủ, ví dụ ten@example.com</div>
+            </div>
+            <div class="field-group">
+              <label for="demoPhoneErr">Số điện thoại</label>
+              <input id="demoPhoneErr" type="tel" class="field-control is-invalid" value="" placeholder="0901 234 567" />
+              <div class="field-error">Nhập số điện thoại để nhận xác nhận</div>
+            </div>
+          </div>
+
+          <!-- 10. Tóm tắt đơn đặt chỗ -->
+          <div class="status-card">
+            <strong style="display:block;margin-bottom:8px;">Tóm tắt đơn đặt chỗ</strong>
+            <div class="card-meta">Tour Đà Nẵng: 12.622.500đ</div>
+            <div class="card-meta" style="padding-bottom:10px;border-bottom:1px solid var(--color-border);">Phòng 3 đêm: 7.350.000đ</div>
+            <div style="font-size:1.25rem;font-weight:800;color:var(--color-accent);margin:10px 0 12px;">
+              Tổng: 19.972.500đ
+            </div>
+            <a class="btn btn-primary btn-sm" href="#don-da-luu">Thanh toán</a>
+          </div>
+        </div>
+
+        <!-- Danh sách đơn đã lưu từ localStorage -->
+        <section id="don-da-luu" style="padding-top:12px;">
+          <h2 class="section-title" style="margin-bottom:14px;">Đơn đặt chỗ đã lưu trên trình duyệt</h2>
+          <div data-bookings-list style="display:grid;gap:12px;"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal xác nhận demo -->
+  <div id="tourConfirmModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;" data-modal-title>Xác nhận</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>✕</button>
+      </div>
+      <p class="card-meta" data-modal-subtitle></p>
+      <div style="font-size:1.2rem;font-weight:800;color:var(--color-accent);margin-bottom:16px;" data-modal-price></div>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline-navy btn-sm" data-modal-close>Quay lại</button>
+        <button type="button" class="btn btn-primary btn-sm" data-modal-close>Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup demo -->
+  <div id="quickAuthModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;" data-modal-title>Đăng nhập SnetTrip</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>✕</button>
+      </div>
+      <p class="card-meta" data-modal-subtitle>Chế độ demo tĩnh.</p>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <a class="btn btn-primary btn-sm" href="trang-thai.html">Xem đơn đã lưu</a>
+        <button type="button" class="btn btn-outline-navy btn-sm" data-modal-close>Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="index.html" style="color:#fff;">✈ Snet<span>Trip</span></a>
+          <p class="card-meta" style="color:rgba(255,255,255,0.75);margin-top:8px;">
+            Đặt tour, khách sạn và kỳ nghỉ trong một nơi.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Khám phá</h3>
+          <ul class="footer-links">
+            <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+            <li><a href="tour-du-lich.html">Tour du lịch</a></li>
+            <li><a href="khach-san.html">Khách sạn</a></li>
+            <li><a href="tin-tuc.html">Tin tức</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Hỗ trợ</h3>
+          <ul class="footer-links">
+            <li><a href="trang-thai.html">Trạng thái & Đơn đặt chỗ</a></li>
+            <li><a href="lien-he.html">Chính sách hủy</a></li>
+            <li><a href="lien-he.html">Thanh toán</a></li>
+            <li><a href="lien-he.html">Bảo mật</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Liên hệ</h3>
+          <ul class="footer-links">
+            <li data-brand-hotline>1900 6868</li>
+            <li data-brand-email>hotro@snettrip.example</li>
+            <li data-brand-address>25 Bạch Đằng, Hải Châu, Đà Nẵng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 SnetTrip. Giao diện mẫu Kenhweb Snettech, dữ liệu minh họa.
+      </div>
+    </div>
+  </footer>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/filter.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>
